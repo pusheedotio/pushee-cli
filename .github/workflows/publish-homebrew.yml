@@ -1,0 +1,44 @@
+# Publishes the Homebrew formula that dist built to pusheedotio/homebrew-tap.
+# Called by release.yml (publish-jobs = ["./publish-homebrew"]). It pushes with
+# the tap's write deploy key (secret HOMEBREW_TAP_DEPLOY_KEY) instead of a
+# personal access token.
+name: Publish Homebrew formula
+
+on:
+  workflow_call:
+    inputs:
+      plan:
+        required: true
+        type: string
+
+jobs:
+  publish-homebrew-formula:
+    runs-on: ubuntu-22.04
+    env:
+      PLAN: ${{ inputs.plan }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: pusheedotio/homebrew-tap
+          ssh-key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
+          persist-credentials: true
+      - name: Fetch the formula
+        uses: actions/download-artifact@v8
+        with:
+          pattern: artifacts-*
+          path: Formula/
+          merge-multiple: true
+      - name: Commit and push the formula
+        run: |
+          git config user.name "Pixel & Process"
+          git config user.email "info@pixelandprocess.de"
+          for release in $(echo "$PLAN" | jq --compact-output '.releases[] | select([.artifacts[] | endswith(".rb")] | any)'); do
+            filename=$(echo "$release" | jq '.artifacts[] | select(endswith(".rb"))' --raw-output)
+            name=$(echo "$filename" | sed "s/\.rb$//")
+            version=$(echo "$release" | jq .app_version --raw-output)
+            git add "Formula/${filename}"
+            git commit -m "${name} ${version}" || echo "Formula/${filename} unchanged"
+          done
+          # Only the formula goes into the tap, not the other release artifacts.
+          git clean -fdx
+          git push

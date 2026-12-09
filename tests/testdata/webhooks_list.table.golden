@@ -1,0 +1,2 @@
+ID                          URL                               ENABLED  EVENTS                                 LAST STATUS  FAILURES
+01jhook000000000000000000a  https://hooks.example.com/pushee  yes      notification.sent,notification.failed  -            0

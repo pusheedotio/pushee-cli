@@ -1,0 +1,4 @@
+2026-12-07T10:00:00Z 01jn status=queued recipients=- sent=0 failed=0 received=0 opened=0 clicked=0
+2026-12-07T10:00:00Z 01jn status=sending recipients=100 sent=40 failed=0 received=0 opened=0 clicked=0
+2026-12-07T10:00:00Z 01jn status=sent recipients=100 sent=98 failed=2 received=0 opened=0 clicked=0
+Notification 01jn sent: 100 recipients, 98 sent, 2 failed.

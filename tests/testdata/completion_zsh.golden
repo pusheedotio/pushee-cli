@@ -1,0 +1,18 @@
+#compdef pushee
+# zsh completion for pushee
+# Load it with:  source <(pushee completion zsh)
+# or save it as _pushee in a directory of your $fpath.
+_pushee() {
+    local -a candidates
+    candidates=("${(@f)$(pushee __complete "${(@)words[2,CURRENT-1]}" "${words[CURRENT]}" 2>/dev/null)}")
+    if (( ${#candidates} )) && [[ -n "${candidates[1]}" ]]; then
+        compadd -a candidates
+    else
+        _files
+    fi
+}
+if [[ "$funcstack[1]" = "_pushee" ]]; then
+    _pushee "$@"
+else
+    compdef _pushee pushee
+fi

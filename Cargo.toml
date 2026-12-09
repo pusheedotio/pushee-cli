@@ -1,0 +1,55 @@
+[package]
+name = "pushee"
+version = "2.0.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Command-line tool for Pushee push notifications"
+license = "MIT"
+homepage = "https://pushee.io/docs/cli"
+repository = "https://github.com/pusheedotio/pushee-cli"
+readme = "README.md"
+publish = false
+
+[package.metadata.dist]
+dist = true
+
+[lib]
+name = "pushee"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pushee"
+path = "src/main.rs"
+
+[dependencies]
+thiserror = "2"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+clap = { version = "4.5", features = ["derive", "env"] }
+flate2 = "1"
+hex = "0.4"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "multipart", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+serde_yaml = "0.9"
+sha2 = "0.10"
+tar = "0.4"
+tokio = { version = "1", features = ["rt", "time", "macros", "signal", "sync"] }
+tokio-util = "0.7"
+x509-parser = "0.16"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "3", features = ["windows-native"] }
+
+[dev-dependencies]
+rcgen = "0.13"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+tempfile = "3"
+
+# The profile that 'dist' will build with
+[profile.dist]
+inherits = "release"
+lto = "thin"
+
+[profile.release]
+strip = true

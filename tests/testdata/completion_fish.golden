@@ -1,0 +1,8 @@
+# fish completion for pushee
+# Load it with:  pushee completion fish | source
+function __pushee_complete
+    set -l tokens (commandline -opc)
+    set -e tokens[1]
+    pushee __complete $tokens (commandline -ct) 2>/dev/null
+end
+complete -c pushee -f -a '(__pushee_complete)'

@@ -1,0 +1,9 @@
+# bash completion for pushee
+# Load it with:  source <(pushee completion bash)
+_pushee_complete() {
+    local cur="${COMP_WORDS[COMP_CWORD]}"
+    local IFS=$'\n'
+    COMPREPLY=( $(pushee __complete "${COMP_WORDS[@]:1:COMP_CWORD-1}" "$cur" 2>/dev/null) )
+    return 0
+}
+complete -o default -F _pushee_complete pushee

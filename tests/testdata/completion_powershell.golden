@@ -1,0 +1,10 @@
+# PowerShell completion for pushee
+# Load it with:  pushee completion powershell | Out-String | Invoke-Expression
+Register-ArgumentCompleter -Native -CommandName 'pushee' -ScriptBlock {
+    param($wordToComplete, $commandAst, $cursorPosition)
+    $words = @($commandAst.CommandElements | Select-Object -Skip 1 | ForEach-Object { $_.ToString() })
+    if ($wordToComplete -ne '' -and $words.Count -gt 0) { $words = @($words | Select-Object -First ($words.Count - 1)) }
+    & 'pushee' __complete @words $wordToComplete 2>$null | ForEach-Object {
+        [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
+    }
+}

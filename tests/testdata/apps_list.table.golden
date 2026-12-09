@@ -1,0 +1,3 @@
+ID                          PLATFORM  IDENTIFIER    CREDENTIALS  VERIFIED          ERROR
+01japp0000000000000000000a  ios       com.acme.app  yes          2026-12-01 09:00  -
+01japp0000000000000000000b  android   com.acme.app  yes          -                 -

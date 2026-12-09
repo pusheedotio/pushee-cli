@@ -1,0 +1,3 @@
+ID                          STATUS     TITLE                                     TARGET   RECIPIENTS  SENT  FAILED  OPENED  CREATED
+01jnotif00000000000000000a  sent       Order shipped                             segment  1234        1200  3       120     2026-11-02 09:30
+01jnotif00000000000000000b  scheduled  Good morning, this title is quite a bit…  all      -           0     0       0       2026-11-01 08:00

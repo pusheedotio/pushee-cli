@@ -1,0 +1,22 @@
+{
+  "data": [
+    {
+      "current": false,
+      "has_rest_key": false,
+      "logged_in": false,
+      "name": "prod",
+      "project_id": null,
+      "project_name": null,
+      "user_email": null
+    },
+    {
+      "current": true,
+      "has_rest_key": false,
+      "logged_in": false,
+      "name": "staging",
+      "project_id": null,
+      "project_name": null,
+      "user_email": null
+    }
+  ]
+}

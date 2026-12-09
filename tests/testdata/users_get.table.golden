@@ -1,0 +1,7 @@
+external_id:        user/42
+identity_verified:  no
+aliases:            crm_id=C-1009
+subscriber_count:   1
+
+SUBSCRIBER ID               PLATFORM  APP           STATUS  LAST SEEN
+01jsub0000000000000000000a  android   com.acme.app  active  2026-11-02 09:00
